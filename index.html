@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Potager — Primeur, Fromages, Bio &amp; Épicerie Fine à Rieumes</title>
+  <meta name="description" content="Le Potager, 4 Place d'Armes à Rieumes. Fruits, légumes, fromages, épicerie fine, produits bio, paniers gourmands et coffrets cadeaux." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GroceryStore",
+    "name": "Le Potager",
+    "image": "le-potager.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "4 Place d'Armes",
+      "addressLocality": "Rieumes",
+      "postalCode": "31370",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33561910000",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:30",
+        "closes": "12:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "15:30",
+        "closes": "19:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "08:30",
+        "closes": "12:30"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Palette tirée de la façade olive & de l'intérieur bois clair */
+      --bg: #f6f4ec;
+      --surface: rgba(255, 255, 255, 0.94);
+      --olive: #5e6632;
+      --olive-dark: #434922;
+      --wood: #9e7b56;
+      --text: #22251d;
+      --muted: #5d6352;
+      --border: #dfd9c5;
+      --radius: 16px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--olive-dark);
+      color: var(--text);
+      line-height: 1.65;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    /* Devanture fixe en arrière-plan sur tout le scroll (compatible mobile & desktop) */
+    .fixed-storefront-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(28, 32, 23, 0.78) 0%,
+          rgba(34, 37, 29, 0.68) 45%,
+          rgba(246, 244, 236, 0.88) 100%
+        ),
+        url("le-potager.png") center/cover no-repeat;
+      transform: translateZ(0);
+    }
+
+    header,
+    main,
+    footer,
+    .mobile-cta {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header façon devanture moulurée */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(67, 73, 34, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--wood);
+    }
+    .nav {
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f4efe2;
+      text-decoration: none;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 1.25rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(244, 239, 226, 0.9);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.76rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--olive); color: #fff; }
+    .btn-primary:hover { background: var(--olive-dark); }
+    .btn-light {
+      background: rgba(244, 239, 226, 0.16);
+      color: #fff;
+      border: 1.5px solid rgba(244, 239, 226, 0.65);
+    }
+    .btn-light:hover { background: rgba(244, 239, 226, 0.26); }
+    .btn-outline {
+      background: transparent;
+      color: var(--olive-dark);
+      border: 1.5px solid var(--olive-dark);
+    }
+    .btn-outline:hover { background: rgba(94, 102, 50, 0.08); }
+
+    /* Hero transparent pour laisser voir la devanture fixe */
+    .hero {
+      min-height: 74vh;
+      display: flex;
+      align-items: center;
+      color: #fff;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 3.75rem 1.25rem;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.25rem;
+      align-items: end;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .status-open { background: #266639; color: #fff; }
+    .status-closed { background: #8f3a2b; color: #fff; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.05rem, 4.3vw, 3.15rem);
+      line-height: 1.14;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    }
+    .hero p {
+      color: rgba(244, 239, 226, 0.94);
+      font-size: 1.05rem;
+      max-width: 52ch;
+      margin-bottom: 1.65rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .hero-card {
+      background: rgba(34, 37, 29, 0.84);
+      border: 1px solid rgba(244, 239, 226, 0.24);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .hero-card h2 {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      color: #e4d6b4;
+      margin-bottom: 0.6rem;
+    }
+    .hero-card p { font-size: 0.93rem; margin-bottom: 0.45rem; }
+
+    section {
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 1.5rem 1.25rem;
+    }
+    .section-panel {
+      background: rgba(246, 244, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: 0 14px 36px rgba(20, 24, 16, 0.14);
+    }
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      margin-bottom: 0.45rem;
+      color: var(--olive-dark);
+    }
+    .section-sub { color: var(--muted); margin-bottom: 1.75rem; max-width: 62ch; }
+
+    /* Bloc intérieur en bois clair */
+    .interior-box {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.25rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(34, 37, 29, 0.08);
+    }
+    .interior-box img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .interior-content { padding: 2.2rem; }
+    .tag {
+      display: inline-block;
+      background: rgba(158, 123, 86, 0.18);
+      color: #6b4e31;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+    .interior-content h2 {
+      font-family: Georgia, serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.8rem;
+    }
+    .interior-content p { color: var(--muted); margin-bottom: 1.2rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--olive); color: #fff; border-color: var(--olive); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--olive-dark);
+      margin-bottom: 0.45rem;
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .banner {
+      background: rgba(67, 73, 34, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-left: 6px solid var(--wood);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 36px rgba(20, 24, 16, 0.18);
+    }
+    .banner h2 { font-family: Georgia, serif; font-size: 1.68rem; }
+    .banner p { color: rgba(244, 239, 226, 0.92); max-width: 56ch; margin-top: 0.35rem; }
+    .banner .btn { background: #f4efe2; color: var(--olive-dark); }
+
+    .hours-list { list-style: none; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+    .hours-list li:last-child { border-bottom: none; }
+
+    footer {
+      margin-top: 2rem;
+      background: rgba(67, 73, 34, 0.96);
+      color: rgba(244, 239, 226, 0.85);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: var(--olive-dark);
+      border-top: 2px solid var(--wood);
+      padding: 0.7rem 1rem;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner, .interior-box, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { min-height: auto; }
+      .section-panel, .interior-content { padding: 1.5rem; }
+      body { padding-bottom: 72px; }
+      .mobile-cta { display: flex; }
+      .mobile-cta .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fixed-storefront-bg" aria-hidden="true"></div>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">Le Potager</a>
+      <div class="nav-links">
+        <a href="#interieur">La boutique</a>
+        <a href="#rayons">Rayons &amp; coffrets</a>
+        <a href="#horaires">Horaires</a>
+        <a href="tel:+33561910000" class="btn btn-primary">Appeler</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <div id="live-status" class="status-pill status-closed">
+            <span class="status-dot"></span>
+            <span>Vérification des horaires...</span>
+          </div>
+          <h1>Fruits, légumes, fromages &amp; épicerie fine à Rieumes.</h1>
+          <p>
+            Retrouvez notre devanture olive au 4 Place d’Armes : récoltes de saison, produits bio,
+            paniers gourmands et coffrets cadeaux préparés avec soin.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+33561910000" class="btn btn-primary">Commander un panier</a>
+            <a href="https://maps.google.com/?q=4+Place+d%27Armes,+31370+Rieumes" target="_blank" rel="noopener" class="btn btn-light">Itinéraire</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>4 Place d’Armes</h2>
+          <p><strong>Le Potager</strong> — 31370 Rieumes</p>
+          <p>Mar – Sam : 8h30–12h30 &bull; 15h30–19h30</p>
+          <p>Dimanche : 8h30–12h30 &bull; Lundi : fermé</p>
+        </aside>
+      </div>
+    </div>
+
+    <section id="interieur">
+      <div class="interior-box">
+        <img src="potagerinter.jpg" alt="Intérieur en bois clair et étals de fruits et légumes du Potager à Rieumes" />
+        <div class="interior-content">
+          <span class="tag">Côté comptoir</span>
+          <h2>Un intérieur bois clair, pensé pour flâner.</h2>
+          <p>
+            Sous la charpente en bois, nos étals réunissent cagettes de feuilles vertes, légumes de garde,
+            sélections de saison et bouteilles/épicerie sur le côté pour composer vos repas facilement.
+          </p>
+          <a href="#rayons" class="btn btn-outline">Explorer les rayons</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="rayons">
+      <div class="section-panel">
+        <h2 class="section-title">Tout ce que l’on retrouve sur la façade</h2>
+        <p class="section-sub">Les univers affichés de part et d’autre de l’entrée, filtrables en un clic.</p>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Tout voir</button>
+          <button class="filter-btn" data-filter="frais">Fruits, légumes &amp; fromages</button>
+          <button class="filter-btn" data-filter="epicerie">Épicerie fine &amp; bio</button>
+          <button class="filter-btn" data-filter="cadeaux">Paniers &amp; coffrets</button>
+        </div>
+
+        <div class="grid-3" id="rayons-grid">
+          <article class="card" data-cat="frais">
+            <h3>Fruits &amp; légumes</h3>
+            <p>Arrivages réguliers, légumes racines, courges et verdures de saison prêts à cuisiner.</p>
+          </article>
+          <article class="card" data-cat="frais">
+            <h3>Fromages &amp; plateaux</h3>
+            <p>Sélections fromagères et plateaux composés pour vos apéritifs, dîners et fins de repas.</p>
+          </article>
+          <article class="card" data-cat="epicerie">
+            <h3>Épicerie fine &amp; produits bio</h3>
+            <p>Bocaux, huiles, condiments et références bio sélectionnés pour accompagner le frais.</p>
+          </article>
+          <article class="card" data-cat="cadeaux">
+            <h3>Corbeilles &amp; paniers gourmands</h3>
+            <p>Assortiments garnis sur mesure pour remercier, fêter ou partager en famille.</p>
+          </article>
+          <article class="card" data-cat="cadeaux">
+            <h3>Coffrets cadeaux</h3>
+            <p>Compositions prêtes à offrir autour du terroir et des saveurs locales à Rieumes.</p>
+          </article>
+          <article class="card" data-cat="frais">
+            <h3>Conseil &amp; retrait rapide</h3>
+            <p>Appelez avant de passer pour préparer vos quantités ou vérifier les disponibilités du jour.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="banner">
+        <div>
+          <h2>Besoin d’un panier ou d’un plateau prêt ?</h2>
+          <p>
+            Réservez par téléphone pour un retrait rapide au 4 Place d’Armes pendant les heures d’ouverture.
+          </p>
+        </div>
+        <a href="tel:+33561910000" class="btn">Appeler la boutique</a>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="section-panel">
+        <h2 class="section-title">Horaires &amp; Accès</h2>
+        <p class="section-sub">Place d’Armes, 31370 Rieumes.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Horaires d’ouverture</h3>
+            <ul class="hours-list">
+              <li><span>Lundi</span><span>Fermé</span></li>
+              <li><span>Mardi</span><span>08h30 – 12h30 &bull; 15h30 – 19h30</span></li>
+              <li><span>Mercredi</span><span>08h30 – 12h30 &bull; 15h30 – 19h30</span></li>
+              <li><span>Jeudi</span><span>08h30 – 12h30 &bull; 15h30 – 19h30</span></li>
+              <li><span>Vendredi</span><span>08h30 – 12h30 &bull; 15h30 – 19h30</span></li>
+              <li><span>Samedi</span><span>08h30 – 12h30 &bull; 15h30 – 19h30</span></li>
+              <li><span>Dimanche</span><span>08h30 – 12h30</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Nous trouver</h3>
+            <p style="margin-bottom: 1.25rem;">
+              <strong>Le Potager</strong><br />
+              4 Place d’Armes, 31370 Rieumes
+            </p>
+            <a href="https://maps.google.com/?q=4+Place+d%27Armes,+31370+Rieumes" target="_blank" rel="noopener" class="btn btn-outline">
+              Ouvrir dans Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Le Potager — Rieumes. Prototype de site vitrine local.
+  </footer>
+
+  <div class="mobile-cta">
+    <a href="tel:+33561910000" class="btn btn-primary">Appeler</a>
+    <a href="https://maps.google.com/?q=4+Place+d%27Armes,+31370+Rieumes" target="_blank" rel="noopener" class="btn btn-light">Itinéraire</a>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateStatus() {
+      const el = document.getElementById("live-status");
+      const now = new Date();
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+
+      let isOpen = false;
+      if (day >= 2 && day <= 6) {
+        isOpen = (mins >= 8 * 60 + 30 && mins < 12 * 60 + 30) ||
+                 (mins >= 15 * 60 + 30 && mins < 19 * 60 + 30);
+      } else if (day === 0) {
+        isOpen = mins >= 8 * 60 + 30 && mins < 12 * 60 + 30;
+      }
+
+      if (isOpen) {
+        el.className = "status-pill status-open";
+        el.innerHTML = '<span class="status-dot"></span><span>Ouvert actuellement</span>';
+      } else {
+        el.className = "status-pill status-closed";
+        el.innerHTML = '<span class="status-dot"></span><span>Fermé actuellement</span>';
+      }
+    }
+    updateStatus();
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#rayons-grid .card");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.cat === filter) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
